@@ -1,5 +1,6 @@
 ﻿
 using System;
+using System.Globalization;
 using Bogus.DataSets;
 
 namespace Bogus.Extensions.Romania;
@@ -64,7 +65,7 @@ public static class ExtensionsForRomania
 
       var seq = randomizer.Int(1, 999);
       var cnp = sex +
-                p.DateOfBirth.ToString("yyMMdd") +
+                p.DateOfBirth.ToString("yyMMdd", CultureInfo.InvariantCulture) +
                 ((int)judet).ToString("00") +
                 seq.ToString("000");
 

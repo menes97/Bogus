@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Globalization;
 
 namespace Bogus.Extensions.Belgium;
 
@@ -32,7 +33,7 @@ public static class ExtensionsForBelgium
          ? p.Random.Odd(1, 997)
          : p.Random.Even(2, 998);
 
-      var baseNumber = $"{p.DateOfBirth:yyMMdd}{sequence:000}";
+      var baseNumber = p.DateOfBirth.ToString("yyMMdd", CultureInfo.InvariantCulture) + sequence.ToString("000", CultureInfo.InvariantCulture);
 
       var checkNumber = CalculateCheckNumber(baseNumber, p.DateOfBirth);
 

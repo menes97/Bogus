@@ -4,6 +4,8 @@ using Bogus.Extensions.Italy;
 using Bogus.Extensions.Portugal;
 using FluentAssertions;
 using System;
+using System.Globalization;
+using Bogus.Extensions.Belgium;
 using Bogus.Extensions.Romania;
 using Xunit;
 
@@ -284,6 +286,24 @@ namespace Bogus.Tests.ExtensionTests;
     }
 
    [Fact]
+   public void national_numbers_use_gregorian_birth_dates_under_thai_culture()
+   {
+      var person = new Faker().Person;
+      person.DateOfBirth = new DateTime(1986, 8, 12);
+      var previousCulture = CultureInfo.CurrentCulture;
+      try
+      {
+         CultureInfo.CurrentCulture = new CultureInfo("th-TH");
+         person.NationalNumber(includeFormatSymbols: false).Should().StartWith("860812");
+         person.Cnp().Substring(1, 6).Should().Be("860812");
+      }
+      finally
+      {
+         CultureInfo.CurrentCulture = previousCulture;
+      }
+   }
+
+   [Fact]
    public void cnp_generator_for_person()
    {
       //Arrange
@@ -298,9 +318,6 @@ namespace Bogus.Tests.ExtensionTests;
       //Assert
       cnpNumber.Should()
          .HaveLength(13)
-         .And.StartWith("1")
-         .And.Match(p => p.Substring(1, 2) == person.DateOfBirth.ToString("yy"))
-         .And.Match(p => p.Substring(3, 2) == person.DateOfBirth.ToString("MM"))
-         .And.Match(p => p.Substring(5, 2) == person.DateOfBirth.ToString("dd"));
+         .And.StartWith("1860812");
    }
 }
