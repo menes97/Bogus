@@ -4,6 +4,7 @@ using Bogus.Extensions.Italy;
 using Bogus.Extensions.Portugal;
 using FluentAssertions;
 using System;
+using System.Globalization;
 using Bogus.Extensions.Romania;
 using Xunit;
 
@@ -35,6 +36,22 @@ namespace Bogus.Tests.ExtensionTests;
         var nino = f.Nino();
         var regex = @"^[A-CEGHJ-PR-TW-Z][A-CEGHJ-NPR-TW-Z]\s[0-9]{2}\s[0-9]{2}\s[0-9]{2}\s[ABCD]";
         nino.Should().MatchRegex(regex);
+     }
+
+     [Fact]
+     public void codice_fiscale_uses_ascii_city_initial_under_turkish_culture()
+     {
+         var previousCulture = CultureInfo.CurrentCulture;
+         try
+         {
+             CultureInfo.CurrentCulture = new CultureInfo("tr-TR");
+             var code = new Finance().CodiceFiscale("innocenti", "Mario", new DateTime(1985, 5, 30), true);
+             code[11].Should().Be('I');
+         }
+         finally
+         {
+             CultureInfo.CurrentCulture = previousCulture;
+         }
      }
 
      [Fact]
